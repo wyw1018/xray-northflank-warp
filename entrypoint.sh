@@ -189,26 +189,26 @@ NODE_TAG="${NODE_TAG:-NF}"
 EDGE_HOST="${PUBLIC_HOST:-__HOST__}"
 
 # Start WARP daemon
-warp-svc >/var/log/warp-svc.log 2>&1 &
+#warp-svc >/var/log/warp-svc.log 2>&1 &
 
-sleep 5
+#sleep 5
 
 # Register WARP
-warp-cli --accept-tos registration new
+#warp-cli --accept-tos registration new
 
 # Configure local proxy mode
-warp-cli --accept-tos mode proxy
+#warp-cli --accept-tos mode proxy
 
 # Connect
-warp-cli --accept-tos connect
+#warp-cli --accept-tos connect
 
-sleep 5
+#sleep 5
 
 # Verify WARP
-warp-cli --accept-tos status
+#warp-cli --accept-tos status
 
 # Verify local listener
-ss -lntp | grep 40000
+#ss -lntp | grep 40000
 
 
 write_clash_config() {

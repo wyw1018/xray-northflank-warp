@@ -178,9 +178,9 @@ else
 fi
 
 # ------------------------------------------------------------------ client links
-build_link_ws()    { printf 'vless://%s@%s:443?encryption=none&security=tls&sni=%s&alpn=http%%2F1.1&fp=chrome&type=ws&host=%s&path=%s#%s' \
+build_link_ws()    { printf 'vless://%s@%s:443?encryption=none&security=tls&sni=%s&alpn=h3%2Ch2&fp=chrome&type=ws&host=%s&path=%s#%s' \
                           "$UUID" "$PUBLIC_HOST" "$PUBLIC_HOST" "$PUBLIC_HOST" "$WS_PATH" "$1"; }
-build_link_xhttp() { printf 'vless://%s@%s:443?encryption=none&security=tls&sni=%s&alpn=http%%2F1.1&fp=chrome&type=xhttp&host=%s&path=%s&mode=auto#%s' \
+build_link_xhttp() { printf 'vless://%s@%s:443?encryption=none&security=tls&sni=%s&alpn=h3%2Ch2&fp=chrome&type=xhttp&host=%s&path=%s&mode=auto#%s' \
                           "$UUID" "$PUBLIC_HOST" "$PUBLIC_HOST" "$PUBLIC_HOST" "$XHTTP_PATH" "$1"; }
 build_link_direct() { printf 'vless://%s@%s:%s?encryption=none&security=none&type=%s&host=%s&path=%s&mode=auto#%s' \
                           "$UUID" "$PUBLIC_HOST" "$LISTEN_PORT" "$1" "$PUBLIC_HOST" "$2" "$3"; }

@@ -74,11 +74,21 @@
       "settings": {}
     },
     {
-      "tag": "warp",
-      "protocol": "socks",
+      "tag": "wireguard",
+      "protocol": "wireguard",
       "settings": {
-        "address": "127.0.0.1",
-        "port": 40000
+        "secretKey": "oP1xWgYMAFsanma5nzlCdtDVKI03xc2dC/3u6RjBU0I=",
+        "address": ["2a11:6c7:f09:536::2/64"],
+        "peers": [
+          {
+            "endpoint": "148.59.165.6:21346",
+            "publicKey": "+9LiU+fejT+KzvuOzYlY848Y9iwXuKxcU65PPHwaCnM=",
+            "allowedIPs": ["0.0.0.0/0", "::/0"]
+          }
+        ],
+        "noKernelTun": false,
+        "mtu": 1420,
+        "reserved": [0, 0, 0]
       }
     },
     {
@@ -98,7 +108,7 @@
           "geosite:google-gemini",
           "geosite:category-ai-!cn"
         ],
-        "outboundTag": "warp"
+        "outboundTag": "wireguard"
       },
       {
         "type": "field",

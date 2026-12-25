@@ -187,7 +187,7 @@ build_link_direct() { printf 'vless://%s@%s:%s?encryption=none&security=none&typ
 
 NODE_TAG="${NODE_TAG:-NF}"
 EDGE_HOST="${PUBLIC_HOST:-__HOST__}"
-
+/*
 # Start WARP daemon
 warp-svc >/var/log/warp-svc.log 2>&1 &
 
@@ -212,7 +212,7 @@ warp-cli status
 
 # Verify local listener
 ss -lntp | grep 40000
-
+*\
 
 write_clash_config() {
     cat > "$1" <<YAML

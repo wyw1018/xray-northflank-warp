@@ -187,32 +187,32 @@ build_link_direct() { printf 'vless://%s@%s:%s?encryption=none&security=none&typ
 
 NODE_TAG="${NODE_TAG:-NF}"
 EDGE_HOST="${PUBLIC_HOST:-__HOST__}"
-/*
-# Start WARP daemon
-warp-svc >/var/log/warp-svc.log 2>&1 &
 
-sleep 5
+# Start WARP daemon
+#warp-svc >/var/log/warp-svc.log 2>&1 &
+
+#sleep 5
 
 # Register WARP (first startup only)
-warp-cli --accept-tos registration new
+#warp-cli --accept-tos registration new
 
 # Configure local proxy mode
-warp-cli --accept-tos mode proxy
+#warp-cli --accept-tos mode proxy
 
 # Set local proxy port
 #warp-cli --accept-tos set-proxy-port 40000
 
 # Connect
-warp-cli --accept-tos connect
+#warp-cli --accept-tos connect
 
-sleep 5
+#sleep 5
 
 # Verify WARP
-warp-cli status
+#warp-cli status
 
 # Verify local listener
-ss -lntp | grep 40000
-*\
+#ss -lntp | grep 40000
+
 
 write_clash_config() {
     cat > "$1" <<YAML

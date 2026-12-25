@@ -20,6 +20,7 @@ RUN set -eux; \
         curl \
         gawk \
         gnupg \
+        sudo \
         iproute2 \
         openssl \
         procps \

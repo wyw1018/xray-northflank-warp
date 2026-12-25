@@ -74,27 +74,32 @@
       "settings": {}
     },
     {
+      "tag": "warp",
+      "protocol": "socks",
+      "settings": {
+        "address": "127.0.0.1",
+        "port": 40000
+      }
+    },
+    {
       "tag": "block",
       "protocol": "blackhole",
       "settings": {}
     }
   ],
-  "dns": {
-    "servers": [
-      {
-        "address": "https://1.1.1.1/dns-query",
-        "domains": [
-          "geosite:geolocation-!cn"
-        ]
-      },
-      "1.1.1.1",
-      "8.8.8.8"
-    ],
-    "queryStrategy": "UseIPv4"
-  },
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
+      {
+        "type": "field",
+        "domain": [
+          "geosite:openai",
+          "geosite:anthropic",
+          "geosite:google-gemini",
+          "geosite:category-ai-!cn",
+        ],
+        "outboundTag": "warp"
+      },
       {
         "type": "field",
         "ip": [

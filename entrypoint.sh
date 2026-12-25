@@ -193,22 +193,19 @@ warp-svc >/var/log/warp-svc.log 2>&1 &
 
 sleep 5
 
-# Register WARP (first startup only)
-sudo warp-cli --accept-tos registration new
+# Register WARP
+warp-cli --accept-tos registration new
 
 # Configure local proxy mode
-sudo warp-cli --accept-tos mode proxy
-
-# Set local proxy port
-#warp-cli --accept-tos set-proxy-port 40000
+warp-cli --accept-tos mode proxy
 
 # Connect
-sudo warp-cli --accept-tos connect
+warp-cli --accept-tos connect
 
 sleep 5
 
 # Verify WARP
-sudo warp-cli status
+warp-cli --accept-tos status
 
 # Verify local listener
 ss -lntp | grep 40000
